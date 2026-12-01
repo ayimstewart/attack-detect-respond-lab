@@ -71,9 +71,9 @@ Scans target the victim's single home IP, never a range. The safety controls for
 
 Full detail, including the Windows event IDs each one should produce, is in [attack-scenarios.md](docs/attack-scenarios.md). This table only changes when I've run the attack and have the alert to show for it.
 
-## Security learning journal
+## Security news journal
 
-Read the [Security Learning Journal](journal/README.md) for concise reflections on lab work, evidence and detection limitations. Start with [From a blocked connection to a useful security alert](journal/2026-12-01-first-detection.md).
+Read the [Security News Journal](journal/README.md) for cybersecurity news explained through everyday examples. Start with [Ransomware recovery: who are you trusting with the key?](journal/2026-12-01-ransomware-recovery-trust.md).
 
 ## Repository layout
 
