@@ -1,19 +1,19 @@
-# Security Learning Journal
+# Security News Journal
 
 **Stewart Ayim | Attack, Detect, Respond**
 
-Short reflections connecting cybersecurity concepts with documented lab work. Each entry explains the question, the evidence, the limitations and the next step.
+Cybersecurity news explained through everyday examples, with clear sources and practical learning points. Technical lab results remain in the [lab write-ups](../README.md#progress).
 
-## Posts
+## Articles
 
-| Date | Post | Basis |
+| Analysis date | Article | Topic |
 |---|---|---|
-| December 1, 2026 | [From a blocked connection to a useful security alert](2026-12-01-first-detection.md) | Reflection on the documented November 28 Wazuh exercise |
+| December 1, 2026 | [Ransomware recovery: who are you trusting with the key?](2026-12-01-ransomware-recovery-trust.md) | Recovery-provider transparency, explained through a locked-house example |
 
-## Writing approach
+## Approach
 
-Lab reflections link to the original technical evidence. News analyses cite the original reporting and distinguish reported facts from personal interpretation. Planned exercises are labelled as planned; a research post does not imply a completed test.
+Each entry separates what the source reports from my analysis. Allegations are labelled, unfamiliar terms are explained and proposed exercises are distinguished from completed work.
 
-The [post template](post-template.md) provides a starting point for future entries.
+Use the [post template](post-template.md) to organise future entries.
 
 [Return to the lab](../README.md)
