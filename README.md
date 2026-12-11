@@ -8,7 +8,7 @@
 
 I'm building a home security lab from scratch to practise the full defensive cycle: run an attack, catch it in a SIEM, respond to it, and write it up the way a SOC analyst would. Every completed step is documented here, including what broke and how I fixed it.
 
-> **Status:** Scenario 1 (T1046, network service scan) is detected and documented with a custom Wazuh rule and evidence. Scenarios 2 to 7 have not been run yet.
+> **Status:** Scenario 1 (T1046, network service scan) is detected and documented with a custom Wazuh rule and evidence.
 
 ![Lab architecture](diagrams/lab-architecture.svg)
 
@@ -55,21 +55,14 @@ Scans target the victim's single home IP, never a range. The safety controls for
 | 03 | VMware lab segment for Windows and Wazuh | In use | [First exercise](docs/02-first-lab-exercise.md) |
 | 04 | Windows 11 + Sysmon + Wazuh agent | In use | [First exercise](docs/02-first-lab-exercise.md) |
 | 05 | First telemetry, detection, and triage exercise | Complete | [First exercise](docs/02-first-lab-exercise.md) |
-| 06 | Attack exercises mapped to MITRE ATT&CK | In progress, 1 of 7 detected | [attack-scenarios.md](docs/attack-scenarios.md) |
+| 06 | Network Service Discovery (T1046) | Detected | [attack-scenarios.md](docs/attack-scenarios.md) |
 
 ## Attack coverage
 
-| Technique | What it looks like | Status |
 |---|---|---|
 | T1046 Network Service Discovery | Nmap scan from Kali | **Detected**, custom rule 100103 ([write-up](docs/03-scenario-1-port-scan.md)) |
-| T1110.001 Password Guessing | Hydra against SMB | Not yet run |
-| T1078 Valid Accounts | Login after a successful guess | Not yet run |
-| T1059.001 PowerShell | Remote commands over WinRM | Not yet run |
-| T1136.001 Create Local Account | Backdoor user added | Not yet run |
-| T1053.005 Scheduled Task | Persistence via `schtasks` | Not yet run |
-| T1070.001 Clear Event Logs | `wevtutil cl` to hide tracks | Not yet run |
 
-Full detail, including the Windows event IDs each one should produce, is in [attack-scenarios.md](docs/attack-scenarios.md). This table only changes when an attack has been run and the alert has been verified.
+See the [scenario summary](docs/attack-scenarios.md) for the detection and triage evidence.
 
 ## Security news journal
 
