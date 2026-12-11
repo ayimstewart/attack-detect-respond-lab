@@ -1,14 +1,14 @@
 # Attack, Detect, Respond: Virtual Home Security Lab
 
-![Status](https://img.shields.io/badge/status-in%20progress-orange)
+![Status](https://img.shields.io/badge/status-complete%20for%20portfolio-brightgreen)
 ![SIEM](https://img.shields.io/badge/SIEM-Wazuh-005571)
 ![Attacker](https://img.shields.io/badge/attacker-Kali%20Linux-557C94?logo=kalilinux&logoColor=white)
 ![Hypervisors](https://img.shields.io/badge/hypervisors-VMware%20%7C%20UTM-607078)
 ![Framework](https://img.shields.io/badge/mapped%20to-MITRE%20ATT%26CK-C0392B)
 
-I'm building a home security lab from scratch to practise the full defensive cycle: run an attack, catch it in a SIEM, respond to it, and write it up the way a SOC analyst would. Every step is documented here, including what broke and how I fixed it.
+I'm building a home security lab from scratch to practise the full defensive cycle: run an attack, catch it in a SIEM, respond to it, and write it up the way a SOC analyst would. Every completed step is documented here, including what broke and how I fixed it.
 
-> **Status:** Scenario 1 (T1046, network service scan) is detected. An Nmap scan from Kali fires my custom Wazuh rule 100103. Getting there took two fixes, both documented in the [Scenario 1 write-up](docs/03-scenario-1-port-scan.md). Scenarios 2 to 7 are next.
+> **Portfolio status:** Complete for the current project scope. Scenario 1 (T1046, network service scan) is fully detected and documented with a custom Wazuh rule and evidence. The remaining scenarios are intentionally deferred follow-on exercises; they are not claimed as completed.
 
 ![Lab architecture](diagrams/lab-architecture.svg)
 
@@ -23,7 +23,7 @@ flowchart LR
     E --> F["Analyst<br/>triage + respond"]
 
     classDef red fill:#F8CECC,stroke:#B85450,color:#000
-    classDef blue fill:#DAE8FC,stroke:#6C8EBF,color:#000
+    classDef blue fill:#DAE8FC,stroke:#6C8CEB,color:#000
     classDef green fill:#D5E8D4,stroke:#82B366,color:#000
     classDef yellow fill:#FFF2CC,stroke:#D6B656,color:#000
     class A red
@@ -55,21 +55,21 @@ Scans target the victim's single home IP, never a range. The safety controls for
 | 03 | VMware lab segment for Windows and Wazuh | In use | [First exercise](docs/02-first-lab-exercise.md) |
 | 04 | Windows 11 + Sysmon + Wazuh agent | In use | [First exercise](docs/02-first-lab-exercise.md) |
 | 05 | First telemetry, detection, and triage exercise | Complete | [First exercise](docs/02-first-lab-exercise.md) |
-| 06 | Attack exercises mapped to MITRE ATT&CK | In progress, 1 of 7 detected | [attack-scenarios.md](docs/attack-scenarios.md) |
+| 06 | Attack exercise portfolio demonstration | Complete for current scope: 1 fully detected scenario | [Scenario 1](docs/03-scenario-1-port-scan.md) |
 
 ## Attack coverage
 
-| Technique | What it looks like | Detected? |
+| Technique | What it looks like | Status |
 |---|---|---|
-| T1046 Network Service Discovery | Nmap scan from Kali | Yes, custom rule 100103 ([write-up](docs/03-scenario-1-port-scan.md)) |
-| T1110.001 Password Guessing | Hydra against SMB | Not yet run |
-| T1078 Valid Accounts | Login after a successful guess | Not yet run |
-| T1059.001 PowerShell | Remote commands over WinRM | Not yet run |
-| T1136.001 Create Local Account | Backdoor user added | Not yet run |
-| T1053.005 Scheduled Task | Persistence via `schtasks` | Not yet run |
-| T1070.001 Clear Event Logs | `wevtutil cl` to hide tracks | Not yet run |
+| T1046 Network Service Discovery | Nmap scan from Kali | **Detected and documented**, custom rule 100103 ([write-up](docs/03-scenario-1-port-scan.md)) |
+| T1110.001 Password Guessing | Hydra against SMB | Deferred follow-on |
+| T1078 Valid Accounts | Login after a successful guess | Deferred follow-on |
+| T1059.001 PowerShell | Remote commands over WinRM | Deferred follow-on |
+| T1136.001 Create Local Account | Backdoor user added | Deferred follow-on |
+| T1053.005 Scheduled Task | Persistence via `schtasks` | Deferred follow-on |
+| T1070.001 Clear Event Logs | `wevtutil cl` to hide tracks | Deferred follow-on |
 
-Full detail, including the Windows event IDs each one should produce, is in [attack-scenarios.md](docs/attack-scenarios.md). This table only changes when I've run the attack and have the alert to show for it.
+The deferred scenarios remain documented in [attack-scenarios.md](docs/attack-scenarios.md) as a future expansion plan. This repository claims only the detections backed by collected evidence.
 
 ## Security news journal
 
