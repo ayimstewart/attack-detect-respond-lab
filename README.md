@@ -64,6 +64,10 @@ Scans target the victim's single home IP, never a range. The safety controls for
 
 See the [scenario summary](docs/attack-scenarios.md) for the detection and triage evidence.
 
+## Reproducible detection validation
+
+An offline [alert evidence validator](docs/evidence-validation.md) checks rule, technique, agent and severity fields on sanitised exports. Its synthetic example is test data, not a new live alert. Run `python -m unittest discover -s tests` to verify the validator.
+
 ## Security news journal
 
 Read the [Security News Journal](journal/README.md) for cybersecurity news explained through everyday examples. Start with [Ransomware recovery: who are you trusting with the key?](journal/2026-12-01-ransomware-recovery-trust.md).

@@ -1,0 +1,5 @@
+{
+  "fixture_type": "SYNTHETIC_TEST_DATA_NOT_LIVE_EVIDENCE",
+  "rule": {"id": "100103", "level": 10, "mitre": {"id": ["T1046"]}},
+  "agent": {"name": "synthetic-endpoint"}
+}
