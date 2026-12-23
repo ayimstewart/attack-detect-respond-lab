@@ -1,9 +1,12 @@
 """Validate authorised, sanitised Wazuh alert exports without network access."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 def load_alerts(text):
+    if not text.strip():
+        raise ValueError("Empty alert export; provide JSON or JSON Lines.")
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
@@ -28,10 +31,10 @@ def match(alert, rule_id, technique, agent_name, min_level):
     ids = mitre.get("id")
     level = rule.get("level")
     return (
-        str(rule.get("id")) == rule_id
+        rule.get("id") is not None and str(rule.get("id")) == rule_id
         and isinstance(ids, list) and technique in ids
         and agent.get("name") == agent_name
-        and type(level) is int and level >= min_level
+        and type(level) is int and min_level <= level <= 16
     )
 
 def main():
@@ -42,6 +45,12 @@ def main():
     parser.add_argument("--agent", required=True)
     parser.add_argument("--min-level", type=int, default=10)
     args = parser.parse_args()
+    if not re.fullmatch(r"[0-9]+", args.rule):
+        parser.error("Rule ID must contain digits only.")
+    if not re.fullmatch(r"T[0-9]{4}(?:\.[0-9]{3})?", args.technique):
+        parser.error("Expected a MITRE ATT&CK technique ID, e.g. T1046.")
+    if not args.agent.strip():
+        parser.error("Agent name must not be blank.")
     if not 0 <= args.min_level <= 16:
         parser.error("Expected a Wazuh level between 0 and 16.")
     try:

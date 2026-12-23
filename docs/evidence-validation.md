@@ -18,3 +18,7 @@ The utility verifies the rule, technique, agent and minimum alert severity. A ma
 | T1053 | Harmless documented scheduled task lifecycle | Task creation and deletion telemetry |
 
 These scenarios are planned, not verified. Use only personal isolated lab systems.
+
+## Code review and AI assistance
+
+Maintainer: Stewart Ayim. OpenAI Codex was used to implement and review this validator. The follow-up review found that out-of-range alert levels could pass the minimum-severity check, blank exports were treated as no-match, and malformed CLI identifiers were accepted. The review tightened these validation boundaries and added regression tests. Fifteen offline Python tests passed; no live Wazuh deployment or new detection was verified in this review.
