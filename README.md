@@ -68,6 +68,10 @@ See the [scenario summary](docs/attack-scenarios.md) for the detection and triag
 
 An offline [alert evidence validator](docs/evidence-validation.md) checks rule, technique, agent and severity fields on sanitised exports. Its synthetic example is test data, not a new live alert. Run `python -m unittest discover -s tests` to verify the validator.
 
+## Detection engineering study extension
+
+The [DetectForge rule-metadata validator](extensions/detectforge-validation/README.md) is a separate, attributed open-source study extension. It validates synthetic Wazuh alerts against a pinned upstream rule catalogue, with checks for rule IDs, technique mappings, agent identity, severity, malformed records, and duplicates. Four offline tests passed; this is not additional live ATT&CK coverage. The original T1046 result above and existing evidence validator remain unchanged.
+
 ## Security news journal
 
 Read the [Security News Journal](journal/README.md) for cybersecurity news explained through everyday examples. Start with [Ransomware recovery: who are you trusting with the key?](journal/2026-12-01-ransomware-recovery-trust.md).
@@ -78,6 +82,7 @@ Read the [Security News Journal](journal/README.md) for cybersecurity news expla
 docs/          write-ups, threat model, attack plan, workflows
 diagrams/      architecture diagram (SVG, plus the editable draw.io source)
 screenshots/   evidence referenced from the write-ups
+extensions/    attributed, independently tested study extensions
 ```
 
 ## Skills this lab covers

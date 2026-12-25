@@ -1,0 +1,4 @@
+[
+  {"agent":{"name":"lab-win11"},"rule":{"id":"100201","level":12,"mitre":{"id":["T1059.001"]}}},
+  {"agent":{"name":"lab-win11"},"rule":{"id":"100211","level":10,"mitre":{"id":["T1547.001"]}}}
+]
